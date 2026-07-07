@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ACADEMY - Beranda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style_utama.css">
+    <style>
+        /* Tambahan agar kartu program (link) tetap terlihat seperti div card asli */
+        .program-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .program-card-link:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">
+            <span style="background: white; color: var(--primary-red); padding: 5px 10px; border-radius: 50%;">NAC</span>
+            NEXUS ACADEMY
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#diskon">Diskon</a></li>
+            </ul>
+        </nav>
+        <a href="monthlyfee.html" class="btn-register">Monthly Fee</a> 
+    </header>
+
+    <!-- HERO SECTION TERBARU -->
+    <section class="hero">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        
+        <div class="hero-content">
+            <div class="badge-hero">✨ Bimbingan Belajar No. 1 di Indonesia</div>
+            <h1 class="hero-title">Raih Masa Depan Gemilang<br>Bersama <span>Nexus Academy</span></h1>
+            <p class="hero-subtitle">Tingkatkan prestasimu dengan ekosistem belajar revolusioner, tutor berpengalaman, dan fasilitas berteknologi tinggi.</p>
+            
+            <div class="hero-buttons">
+                <a href="form.html" class="btn-hero btn-primary">Daftar Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#program" class="btn-hero btn-outline">Lihat Program Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+        <div class="container-about">
+            <h2 class="about-title">About Us</h2>
+            
+            <div class="rotating-text-wrapper">
+                <h2>Menerapkan Formula 3B, Yaitu:</h2>
+                <div class="animated-words">
+                    <span>Belajar</span>
+                    <span>Berlatih</span>
+                    <span>Bertanding</span>
+                </div>
+            </div>
+
+            <p class="about-text">
+                Selamat datang di ekosistem belajar revolusioner! Kami memadukan <strong>bimbingan tatap muka interaktif</strong> dengan <strong>kecanggihan teknologi online</strong> untuk menciptakan pengalaman belajar yang tak tertandingi. 
+                <br><br>
+                Hingga tahun 2025, kami sangat bangga telah menjadi jembatan kesuksesan bagi <strong>lebih dari 53.000 siswa</strong> yang berhasil menembus ketatnya persaingan PTN dan Sekolah Kedinasan—di mana 2.550+ di antaranya sukses meraih jas putih di Fakultas Kedokteran. Angka ini bukan sekadar statistik, melainkan bukti nyata dari komitmen kami yang terus bertumbuh setiap tahunnya.
+            </p>
+
+            <div style="background-color: #fef5f6; padding: 20px; border-left: 5px solid var(--primary-red); border-radius: 8px; margin: 30px 0;">
+                <p class="about-text" style="margin-bottom: 15px; font-weight: bold; color: var(--primary-red); font-size: 1.2rem;">
+                    🏆 Kebanggaan Kami: Peraih 4 Rekor MURI Nasional
+                </p>
+                <ul class="muri-list" style="list-style-type: '✨ '; margin-left: 20px; color: #333;">
+                    <li><strong>Bimbel Terbaik</strong> dengan rekor kelulusan siswa terbanyak ke PTN & PT Kedinasan se-Indonesia.</li>
+                    <li><strong>Bimbel Terbesar</strong> dengan jaringan lokasi terbanyak yang dikelola 100% terpusat <em>(tanpa sistem franchise)</em>.</li>
+                    <li><strong>Pionir Inovasi</strong> sebagai bimbingan belajar pertama yang menyelenggarakan <em>E-Sport</em> Pendidikan.</li>
+                    <li><strong>Legenda Pendidikan</strong>, menjadi bimbingan belajar terlama yang terus berinovasi dan konsisten beroperasi hingga saat ini.</li>
+                </ul>
+            </div>
+
+            <p class="about-text">
+                <strong>Visi kami tidak pernah berubah:</strong> Yaitu menjadi bimbingan belajar yang terbaik, terbesar, dan paling berdampak di seluruh Indonesia. Mari wujudkan masa depan gemilangmu bersama kami!
+            </p>
+
+           <div class="about-socials">
+            <a href="https://www.instagram.com/rianzlrrzqi?igsh=N3poZnpsN3Fyamho" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/6289527885393" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@firda.__vianii?_r=1&_t=ZS-97pWCtbW0NI" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </section>
+
+    <!-- PROGRAM SECTION -->
+    <section id="program" class="container">
+        <h2 class="section-title">Program Unggulan Kami</h2>
+        <div class="programs">
+            <a href="matematika.html" class="program-card program-card-link">
+                <h1 style="font-size: 3rem;">🧮</h1>
+                <h3>Matematika</h3>
+                <p>Kuasai rumus dan logika matematika dari tingkat dasar hingga mahir (SD, SMP, SMA).</p>
+            </a>
+
+            <a href="binggris.html" class="program-card program-card-link">
+                <h1 style="font-size: 3rem;">📖</h1>
+                <h3>Bahasa Inggris</h3>
+                <p>Tingkatkan kemampuan speaking, grammar, dan persiapan TOEFL/IELTS dengan tutor profesional.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- DISKON SECTION -->
+    <section id="diskon" class="discount-section">
+        <div class="container">
+            <h2 class="discount-main-title">Cek diskon terbaru kami!</h2>
+            <div class="discount-cards">
+                
+                <div class="discount-card">
+                    <div class="card-top card-guru">
+                        <div class="card-top-content">
+                            <div class="left-info">
+                                <h4>Untuk Anak</h4>
+                                <h3>GURU</h3>
+                                <p>Sebagai apresiasi kami terhadap guru, kami akan memberikan diskon kepada anak guru sebesar 50%</p>
+                            </div>
+                            <div class="right-percentage">50%</div>
+                        </div>
+                        <div class="blue-tag">Diskon</div>
+                    </div>
+                    <div class="card-bottom">
+                        <p>Diskon ini berlaku sepanjang Tahun Ajaran.</p>
+                    </div>
+                </div>
+
+                <div class="discount-card">
+                    <div class="card-top card-ranking">
+                        <div class="card-top-content">
+                            <div class="right-percentage">20%</div>
+                            <div class="left-info text-right-align">
+                                <h3>Untuk Siswa Ranking</h3>
+                                <p>Untuk kamu yang masuk 5 besar di sekolah bakal dapet diskon tambahan lagi lho s.d 20%</p>
+                            </div>
+                        </div>
+                        <div class="blue-tag">Diskon</div>
+                    </div>
+                    <div class="card-bottom">
+                        <p>Diskon ini berlaku sepanjang Tahun Ajaran.</p>
+                    </div>
+                </div>
+
+                <div class="discount-card">
+                    <div class="card-top card-lunas">
+                        <div class="card-top-content">
+                            <div class="right-percentage" style="order: 1;">10%</div>
+                            <div class="left-info" style="order: 2;">
+                                <h4>Untuk Pembayaran</h4>
+                                <h3>Lunas</h3>
+                                <p>Untuk kamu yang membayar lunas langsung, akan mendapatkan potongan harga sebesar 10%.</p>
+                            </div>
+                        </div>
+                        <div class="blue-tag">Diskon</div>
+                    </div>
+                    <div class="card-bottom">
+                        <p>Diskon ini berlaku sepanjang Tahun Ajaran.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="custom-footer">
+        <div class="footer-container">
+            <p class="copyright-text">
+                &copy; 2026 <span class="brand-name">NEXUS ACADEMY</span>. All Rights Reserved.
+            </p>
+            <p class="footer-tagline">
+                Dibuat dengan <i class="fa-solid fa-heart" style="color: #e31e2d;"></i> untuk masa depan pendidikan Indonesia yang lebih cerah. 🚀
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

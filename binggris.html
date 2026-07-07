@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Bahasa Inggris – Nexus Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --red: #D42B2B;
+            --red-dark: #A81E1E;
+            --red-light: #E84040;
+            --yellow: #F5C518;
+            --yellow-dark: #D4A90A;
+            --white: #FFFFFF;
+            --off-white: #FFF8F0;
+            --gray-light: #F7F7F7;
+            --gray: #666;
+            --text: #1A1A1A;
+            --radius: 16px;
+            --radius-lg: 22px;
+            --max-w: 1300px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--yellow), var(--red-light));
+            z-index: 300;
+        }
+
+        /* Promo countdown banner */
+        .promo-banner {
+            background: var(--red-dark);
+            color: white;
+            text-align: center;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .promo-banner span {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        nav {
+            background: var(--red);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            color: var(--red);
+        }
+
+        .logo-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .btn-daftar {
+            background: var(--yellow);
+            color: #1A1A1A;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .btn-daftar:hover {
+            background: var(--yellow-dark);
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            background: radial-gradient(ellipse at top left, var(--red-light) 0%, var(--red) 55%);
+            padding: 70px 0 84px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: -60px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -40px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 900;
+            color: white;
+            line-height: 1.12;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 560px;
+            margin: 0 auto 36px;
+            position: relative;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn-yellow {
+            background: var(--yellow);
+            color: #1A1A1A;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-yellow:hover {
+            background: var(--yellow-dark);
+            transform: translateY(-1px);
+            transition: all .15s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 14px 32px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-bar {
+            background: var(--yellow);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            padding: 22px 40px;
+            text-align: center;
+            border-right: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--red-dark);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(0, 0, 0, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        section {
+            padding: 72px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .section-title span {
+            color: var(--red);
+        }
+
+        .section-sub {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 44px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .tabs-section {
+            background: white;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 36px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border: none;
+            background: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            border-radius: 8px 8px 0 0;
+            transition: all .15s;
+        }
+
+        .tab-btn.active {
+            color: var(--red);
+            border-bottom-color: var(--red);
+            background: #FFF0F0;
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--text);
+            background: #f9f9f9;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .materi-card {
+            border: 1.5px solid #efefef;
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            transition: all .15s;
+            cursor: default;
+            background: white;
+        }
+
+        .materi-card:hover {
+            border-color: var(--red);
+            box-shadow: 0 10px 26px rgba(212, 43, 43, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .materi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .materi-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .materi-card p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .materi-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #FFF0F0;
+            color: var(--red);
+        }
+
+        .keunggulan-section {
+            background: var(--gray-light);
+        }
+
+        .keunggulan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .keunggulan-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            border: 1.5px solid #efefef;
+            position: relative;
+            overflow: hidden;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .keunggulan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .keunggulan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--red);
+        }
+
+        .keunggulan-num {
+            font-size: 48px;
+            font-weight: 900;
+            color: #fdecea;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .keunggulan-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .keunggulan-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .jadwal-section {
+            background: white;
+        }
+
+        .jadwal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .jadwal-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1.5px solid #efefef;
+            transition: box-shadow .15s;
+        }
+
+        .jadwal-card:hover {
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .jadwal-head {
+            background: var(--red);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .jadwal-head h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .jadwal-badge {
+            background: var(--yellow);
+            color: #1A1A1A;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .jadwal-body {
+            background: white;
+            padding: 20px;
+        }
+
+        .jadwal-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 13px;
+        }
+
+        .jadwal-row:last-child {
+            border-bottom: none;
+        }
+
+        .jadwal-row .day {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .jadwal-row .time {
+            color: var(--gray);
+        }
+
+        .jadwal-price {
+            margin-top: 16px;
+            padding: 14px;
+            background: #FFF8E7;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .jadwal-price .label {
+            font-size: 12px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .jadwal-price .price {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--red);
+        }
+
+        .jadwal-price .per {
+            font-size: 11px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .tutor-section {
+            background: var(--red);
+        }
+
+        .tutor-section .section-title {
+            color: white;
+        }
+
+        .tutor-section .section-title span {
+            color: var(--yellow);
+        }
+
+        .tutor-section .section-sub {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .tutor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .tutor-card {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all .15s;
+        }
+
+        .tutor-card:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .tutor-quote {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            min-height: 84px;
+        }
+
+        .tutor-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tutor-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--red-dark);
+            flex-shrink: 0;
+        }
+
+        .tutor-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .tutor-card .spesialis {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .tutor-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: var(--yellow);
+            font-size: 13px;
+        }
+
+        .rating-num {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .metode-section {
+            background: white;
+        }
+
+        .metode-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .metode-step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 28px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .metode-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-num {
+            min-width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--red);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .step-body h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .step-body p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* FAQ */
+        .faq-section {
+            background: var(--gray-light);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1.5px solid #efefef;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: white;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 18px 22px;
+            background: white;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+        }
+
+        .faq-question:hover {
+            background: #fafafa;
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            color: var(--red);
+            transition: transform .25s;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .25s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 22px 18px;
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            background: var(--yellow);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--red-dark);
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            color: rgba(0, 0, 0, 0.65);
+            margin-bottom: 32px;
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-red:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+            transition: all .15s;
+        }
+
+        footer {
+            background: #1A1A1A;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 32px 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        /* Floating buttons */
+        .float-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            z-index: 150;
+            text-decoration: none;
+            animation: pulse-wa 2.2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 92px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--red);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 150;
+            border: none;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="promo-banner">🔥 Promo pendaftaran gelombang ini berakhir dalam <span id="countdown">--</span></div>
+
+    <nav>
+        <div class="container nav-inner"> 
+            <a href="#" class="logo">
+                <div class="logo-circle">NAC</div>
+                <div class="logo-text">NEXUS ACADEMY</div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">About</a>
+                <a href="#kurikulum">Program</a>
+                <a href="#faq">FAQ</a>
+                <button class="btn-daftar" onclick="window.location.href='monthlyfee.html'">Monthly Fee</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <div class="hero-badge">✦ Program Unggulan Nexus Academy</div>
+            <h1>Berbahasa <span>Inggris</span><br>dengan mudah</h1>
+            <p>Metode belajar terstruktur dengan tutor berpengalaman. SD, SMP, dan SMA — semua ada di sini.</p>
+            <div class="hero-btns">
+                <button class="btn-yellow" onclick="window.location.href='form.html'">Daftar Sekarang →</button>
+                <button class="btn-outline"
+                    onclick="document.getElementById('jadwal').scrollIntoView({behavior:'smooth'})">Lihat Jadwal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">2.400+</div>
+            <div class="stat-label">Siswa Aktif</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Nilai Meningkat</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Tutor Berpengalaman</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5★</div>
+            <div class="stat-label">Rating Kepuasan</div>
+        </div>
+    </div>
+
+    <section class="tabs-section" id="kurikulum">
+        <div class="container">
+            <div class="center">
+                <div class="section-title">Kurikulum <span>Lengkap & Terstruktur</span></div>
+                <div class="section-sub">Pilih tingkat belajar sesuai jenjangmu</div>
+            </div>
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab(this,'sd')">🏫 SD (Kelas 1–6)</button>
+                <button class="tab-btn" onclick="switchTab(this,'smp')">📚 SMP (Kelas 7–9)</button>
+                <button class="tab-btn" onclick="switchTab(this,'sma')">🎓 SMA (Kelas 10–12)</button>
+            </div>
+
+            <div id="sd" class="tab-content active">
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF0F0;">📖</div>
+                    <h3>Vocabulary</h3>
+                    <p>Kosakata dasar seputar benda, warna, angka, dan aktivitas sehari-hari.</p>
+                    <div class="materi-topics"><span class="chip">Benda Sehari-hari</span><span
+                            class="chip">Warna</span><span class="chip">Angka</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF8E7;">✏️</div>
+                    <h3>Grammar Dasar</h3>
+                    <p>Simple present tense, kata benda tunggal/jamak, dan penggunaan a/an/the.</p>
+                    <div class="materi-topics"><span class="chip">Simple Present</span><span
+                            class="chip">Nouns</span><span class="chip">Articles</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#F0FFF4;">🗣️</div>
+                    <h3>Speaking</h3>
+                    <p>Percakapan sederhana, perkenalan diri, dan tanya jawab dasar sehari-hari.</p>
+                    <div class="materi-topics"><span class="chip">Perkenalan</span><span
+                            class="chip">Tanya Jawab</span><span class="chip">Dialog</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#EFF6FF;">🎧</div>
+                    <h3>Listening</h3>
+                    <p>Mendengarkan cerita pendek dan lagu anak berbahasa Inggris untuk melatih telinga.</p>
+                    <div class="materi-topics"><span class="chip">Cerita</span><span class="chip">Lagu</span><span
+                            class="chip">Audio</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FDF4FF;">📘</div>
+                    <h3>Reading</h3>
+                    <p>Membaca teks pendek dan memahami makna kata dalam konteks kalimat.</p>
+                    <div class="materi-topics"><span class="chip">Teks Pendek</span><span
+                            class="chip">Pemahaman</span><span class="chip">Kosakata</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF0E0;">✍️</div>
+                    <h3>Writing</h3>
+                    <p>Menulis kalimat sederhana, deskripsi singkat, dan latihan ejaan.</p>
+                    <div class="materi-topics"><span class="chip">Kalimat</span><span
+                            class="chip">Deskripsi</span><span class="chip">Ejaan</span></div>
+                </div>
+            </div>
+
+            <div id="smp" class="tab-content">
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF0F0;">✏️</div>
+                    <h3>Grammar (Tenses)</h3>
+                    <p>Present, past, dan future tense beserta penggunaannya dalam kalimat.</p>
+                    <div class="materi-topics"><span class="chip">Present</span><span class="chip">Past</span><span
+                            class="chip">Future</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF8E7;">📘</div>
+                    <h3>Reading Comprehension</h3>
+                    <p>Memahami teks naratif, deskriptif, dan recount melalui latihan bacaan.</p>
+                    <div class="materi-topics"><span class="chip">Naratif</span><span
+                            class="chip">Deskriptif</span><span class="chip">Recount</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#F0FFF4;">✍️</div>
+                    <h3>Writing</h3>
+                    <p>Menulis paragraf, surat pribadi, dan teks fungsional pendek.</p>
+                    <div class="materi-topics"><span class="chip">Paragraf</span><span class="chip">Surat</span><span
+                            class="chip">Fungsional</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#EFF6FF;">🗣️</div>
+                    <h3>Speaking</h3>
+                    <p>Presentasi singkat dan percakapan sehari-hari dengan ekspresi yang tepat.</p>
+                    <div class="materi-topics"><span class="chip">Presentasi</span><span
+                            class="chip">Dialog</span><span class="chip">Ekspresi</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FDF4FF;">🎧</div>
+                    <h3>Listening</h3>
+                    <p>Memahami percakapan, pengumuman, dan instruksi berbahasa Inggris.</p>
+                    <div class="materi-topics"><span class="chip">Percakapan</span><span
+                            class="chip">Pengumuman</span><span class="chip">Audio</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF0E0;">📖</div>
+                    <h3>Vocabulary Building</h3>
+                    <p>Sinonim, antonim, dan kosakata akademik dasar untuk memperkaya bahasa.</p>
+                    <div class="materi-topics"><span class="chip">Sinonim</span><span
+                            class="chip">Antonim</span><span class="chip">Akademik</span></div>
+                </div>
+            </div>
+
+            <div id="sma" class="tab-content">
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF0F0;">✏️</div>
+                    <h3>Advanced Grammar</h3>
+                    <p>Passive voice, conditional sentences, dan reported speech tingkat lanjut.</p>
+                    <div class="materi-topics"><span class="chip">Passive Voice</span><span
+                            class="chip">Conditional</span><span class="chip">Reported Speech</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF8E7;">📘</div>
+                    <h3>Academic Reading</h3>
+                    <p>Analytical exposition, hortatory exposition, dan teks ilmiah populer.</p>
+                    <div class="materi-topics"><span class="chip">Eksposisi</span><span
+                            class="chip">Hortatory</span><span class="chip">Ilmiah</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#F0FFF4;">✍️</div>
+                    <h3>Essay Writing</h3>
+                    <p>Menulis esai argumentatif dan analytical exposition dengan struktur yang benar.</p>
+                    <div class="materi-topics"><span class="chip">Esai</span><span
+                            class="chip">Argumentatif</span><span class="chip">Struktur</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#EFF6FF;">⚖️</div>
+                    <h3>Speaking & Debate</h3>
+                    <p>Debat, diskusi kelompok, dan presentasi formal di depan kelas.</p>
+                    <div class="materi-topics"><span class="chip">Debat</span><span class="chip">Diskusi</span><span
+                            class="chip">Presentasi</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FDF4FF;">🌐</div>
+                    <h3>TOEFL/IELTS Prep</h3>
+                    <p>Strategi listening, structure, dan reading untuk persiapan ujian internasional.</p>
+                    <div class="materi-topics"><span class="chip">TOEFL</span><span class="chip">IELTS</span><span
+                            class="chip">Strategi</span></div>
+                </div>
+                <div class="materi-card">
+                    <div class="materi-icon" style="background:#FFF0E0;">🎧</div>
+                    <h3>Advanced Listening</h3>
+                    <p>Memahami podcast, pidato, dan materi audio tingkat lanjut secara kontekstual.</p>
+                    <div class="materi-topics"><span class="chip">Podcast</span><span class="chip">Pidato</span><span
+                            class="chip">Audio</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="keunggulan-section">
+        <div class="container">
+            <div class="center">
+                <div class="section-title">Kenapa Pilih <span>Program Kami?</span></div>
+                <div class="section-sub">Bukan sekadar les biasa — ini ekosistem belajar yang dirancang untuk hasil
+                    nyata</div>
+            </div>
+            <div class="keunggulan-grid">
+                <div class="keunggulan-card">
+                    <div class="keunggulan-num">01</div>
+                    <h3>Kurikulum Sesuai Sekolah</h3>
+                    <p>Materi diselaraskan dengan kurikulum Merdeka dan K-13, sehingga langsung relevan dengan ujian
+                        dan ulangan harian siswa.</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="keunggulan-num">02</div>
+                    <h3>Tutor S1 & S2 Bahasa Inggris</h3>
+                    <p>Semua tutor minimal lulusan S1 dari universitas ternama, berpengalaman mengajar 3+ tahun, dan
+                        terseleksi ketat.</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="keunggulan-num">03</div>
+                    <h3>Bank Soal 10.000+</h3>
+                    <p>Latihan soal berlapis dari tingkat dasar hingga HOTS dan persiapan TOEFL/IELTS. Diperbarui
+                        setiap semester.</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="keunggulan-num">04</div>
+                    <h3>Kelas Kecil & Personal</h3>
+                    <p>Maksimal 8 siswa per kelas sehingga setiap siswa mendapat perhatian penuh dari tutor.</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="keunggulan-num">05</div>
+                    <h3>Progress Report Bulanan</h3>
+                    <p>Orang tua mendapatkan laporan perkembangan siswa setiap bulan lengkap dengan grafik nilai dan
+                        rekomendasi.</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="keunggulan-num">06</div>
+                    <h3>Kelas Online & Offline</h3>
+                    <p>Fleksibel belajar tatap muka di kampus AMIKOM atau daring lewat Zoom, tinggal pilih sesuai
+                        kenyamanan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="metode-section">
+        <div class="container">
+            <div class="center">
+                <div class="section-title">Metode <span>Belajar Kami</span></div>
+                <div class="section-sub">Sistem 4 langkah yang terbukti meningkatkan kemampuan berbahasa Inggris
+                </div>
+            </div>
+            <div class="metode-steps">
+                <div class="metode-step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        <h3>Asesmen Awal</h3>
+                        <p>Setiap siswa mengikuti tes diagnostik untuk mengetahui titik lemah dan kekuatan dalam
+                            bahasa Inggris. Hasilnya menjadi dasar rencana belajar personal.</p>
+                    </div>
+                </div>
+                <div class="metode-step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        <h3>Konsep & Pemahaman</h3>
+                        <p>Tutor menjelaskan konsep dengan cara visual dan kontekstual — menggunakan contoh nyata agar
+                            grammar tidak terasa abstrak.</p>
+                    </div>
+                </div>
+                <div class="metode-step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        <h3>Latihan Terbimbing</h3>
+                        <p>Siswa berlatih speaking, listening, reading, dan writing secara bertahap dari mudah ke
+                            sulit, dengan bimbingan tutor langsung. Kesalahan dibahas tuntas saat itu juga.</p>
+                    </div>
+                </div>
+                <div class="metode-step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                        <h3>Evaluasi & Ulangan</h3>
+                        <p>Setiap akhir bab ada mini quiz dan simulasi ulangan. Tutor memberikan feedback spesifik
+                            untuk setiap siswa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="jadwal-section" id="jadwal">
+        <div class="container">
+            <div class="center">
+                <div class="section-title">Jadwal & <span>Biaya Program</span></div>
+                <div class="section-sub">Pilih paket yang sesuai dengan kebutuhanmu</div>
+            </div>
+            <div class="jadwal-grid">
+                <div class="jadwal-card">
+                    <div class="jadwal-head">
+                        <h3>Paket SD</h3>
+                        <span class="jadwal-badge">Kelas 1–6</span>
+                    </div>
+                    <div class="jadwal-body">
+                        <div class="jadwal-row"><span class="day">Senin & Rabu</span><span class="time">15.00 –
+                                17.00</span></div>
+                        <div class="jadwal-row"><span class="day">Selasa & Kamis</span><span class="time">15.00 –
+                                17.00</span></div>
+                        <div class="jadwal-row"><span class="day">Sabtu</span><span class="time">08.00 –
+                                10.00</span></div>
+                        <div class="jadwal-row"><span class="day">Durasi sesi</span><span class="time">2 jam /
+                                pertemuan</span></div>
+                        <div class="jadwal-price">
+                            <div>
+                                <div class="label">Biaya per bulan</div>
+                                <div class="price">Rp 350.000</div>
+                            </div>
+                            <div class="per">8 pertemuan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="jadwal-card">
+                    <div class="jadwal-head">
+                        <h3>Paket SMP</h3>
+                        <span class="jadwal-badge">Kelas 7–9</span>
+                    </div>
+                    <div class="jadwal-body">
+                        <div class="jadwal-row"><span class="day">Senin & Rabu</span><span class="time">16.00 –
+                                18.30</span></div>
+                        <div class="jadwal-row"><span class="day">Selasa & Kamis</span><span class="time">16.00 –
+                                18.30</span></div>
+                        <div class="jadwal-row"><span class="day">Sabtu</span><span class="time">09.00 –
+                                11.30</span></div>
+                        <div class="jadwal-row"><span class="day">Durasi sesi</span><span class="time">2,5 jam /
+                                pertemuan</span></div>
+                        <div class="jadwal-price">
+                            <div>
+                                <div class="label">Biaya per bulan</div>
+                                <div class="price">Rp 450.000</div>
+                            </div>
+                            <div class="per">8 pertemuan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="jadwal-card">
+                    <div class="jadwal-head">
+                        <h3>Paket SMA</h3>
+                        <span class="jadwal-badge">Kelas 10–12</span>
+                    </div>
+                    <div class="jadwal-body">
+                        <div class="jadwal-row"><span class="day">Senin & Rabu</span><span class="time">17.00 –
+                                20.00</span></div>
+                        <div class="jadwal-row"><span class="day">Selasa & Kamis</span><span class="time">17.00 –
+                                20.00</span></div>
+                        <div class="jadwal-row"><span class="day">Sabtu</span><span class="time">10.00 –
+                                13.00</span></div>
+                        <div class="jadwal-row"><span class="day">Durasi sesi</span><span class="time">3 jam /
+                                pertemuan</span></div>
+                        <div class="jadwal-price">
+                            <div>
+                                <div class="label">Biaya per bulan</div>
+                                <div class="price">Rp 550.000</div>
+                            </div>
+                            <div class="per">8 pertemuan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tutor-section" id="testimoni">
+        <div class="container">
+            <div class="center">
+                <div class="section-title">Apa Kata <span>Siswa & Orang Tua?</span></div>
+                <div class="section-sub">Testimoni asli dari keluarga yang sudah bergabung</div>
+            </div>
+            <div class="tutor-grid">
+                <div class="tutor-card">
+                    <div class="tutor-quote">"Anak saya yang tadinya takut speaking sekarang malah pede ngobrol
+                        bahasa Inggris di rumah. Progressnya kelihatan tiap bulan."</div>
+                    <div class="tutor-person">
+                        <div class="tutor-avatar">R</div>
+                        <div>
+                            <h3>Ratna W.</h3>
+                            <div class="spesialis">Orang tua siswa SD</div>
+                        </div>
+                    </div>
+                    <div class="tutor-rating"><span class="stars">★★★★★</span><span class="rating-num">5.0</span>
+                    </div>
+                </div>
+                <div class="tutor-card">
+                    <div class="tutor-quote">"Grammar yang dulu bikin pusing sekarang lebih gampang dipahami karena
+                        dijelaskan pelan-pelan dan banyak latihan."</div>
+                    <div class="tutor-person">
+                        <div class="tutor-avatar">D</div>
+                        <div>
+                            <h3>Dimas A.</h3>
+                            <div class="spesialis">Siswa SMP kelas 8</div>
+                        </div>
+                    </div>
+                    <div class="tutor-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span>
+                    </div>
+                </div>
+                <div class="tutor-card">
+                    <div class="tutor-quote">"Persiapan TOEFL di sini beneran fokus ke strategi ujian, bukan cuma
+                        teori. Skor saya naik jauh dalam 2 bulan."</div>
+                    <div class="tutor-person">
+                        <div class="tutor-avatar">S</div>
+                        <div>
+                            <h3>Salsabila F.</h3>
+                            <div class="spesialis">Siswa SMA kelas 12</div>
+                        </div>
+                    </div>
+                    <div class="tutor-rating"><span class="stars">★★★★★</span><span class="rating-num">5.0</span>
+                    </div>
+                </div>
+                <div class="tutor-card">
+                    <div class="tutor-quote">"Laporan bulanan sangat membantu saya memantau perkembangan anak tanpa
+                        harus nanya-nanya terus ke tutornya."</div>
+                    <div class="tutor-person">
+                        <div class="tutor-avatar">H</div>
+                        <div>
+                            <h3>Hendra P.</h3>
+                            <div class="spesialis">Orang tua siswa SMP</div>
+                        </div>
+                    </div>
+                    <div class="tutor-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="center">
+                <div class="section-title">Pertanyaan <span>yang Sering Diajukan</span></div>
+                <div class="section-sub">Masih ragu? Semoga jawaban ini membantu</div>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Apakah ada sesi trial gratis sebelum daftar?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ada. Setiap calon siswa mendapat satu sesi percobaan gratis untuk merasakan metode
+                            belajar dan bertemu tutor sebelum memutuskan untuk mendaftar.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Belajarnya online atau tatap muka?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Keduanya tersedia. Siswa bisa memilih kelas tatap muka langsung di kampus AMIKOM atau
+                            kelas daring lewat Zoom sesuai kenyamanan masing-masing.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Bagaimana jika jadwal yang tersedia tidak cocok?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Selain jadwal reguler, kami juga membuka opsi jadwal privat/custom yang bisa disesuaikan
+                            dengan kesibukan siswa. Hubungi admin untuk pengaturan lebih lanjut.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Apakah biaya bisa dicicil per bulan?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Bisa. Biaya program dibayarkan per bulan mengikuti paket yang dipilih, tanpa kontrak
+                            jangka panjang yang mengikat.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Apakah ada laporan perkembangan untuk orang tua?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ya, orang tua menerima progress report setiap bulan berisi grafik nilai, catatan tutor,
+                            dan rekomendasi area yang perlu diperkuat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Siap Fasih Berbahasa Inggris?</h2>
+            <p>Bergabung bersama 2.400+ siswa yang sudah merasakan manfaatnya. Daftar sekarang dan dapatkan sesi
+                percobaan gratis!</p>
+            <button class="btn-red" onclick="window.location.href='form.html'">🎓 Daftar Sekarang — Gratis Sesi Pertama</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 <span>NAC</span> – Nexus Academy · Jl. Ring Road Utara, Yogyakarta · (0274)
+                884201</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6289527885393" target="_blank" class="float-wa" title="Chat via WhatsApp">💬</a>
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        title="Kembali ke atas">↑</button>
+
+    <script>
+        function switchTab(btn, id) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(id).classList.add('active');
+        }
+
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.faq-answer').style.maxHeight = null;
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                const ans = item.querySelector('.faq-answer');
+                ans.style.maxHeight = ans.scrollHeight + 'px';
+            }
+        }
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+
+            const backBtn = document.getElementById('backToTop');
+            if (h.scrollTop > 420) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+
+        // Countdown promo (7 hari dari sekarang, otomatis reset)
+        const countdownEl = document.getElementById('countdown');
+        let target = new Date();
+        target.setDate(target.getDate() + 7);
+
+        function updateCountdown() {
+            const now = new Date();
+            let diff = target - now;
+            if (diff < 0) diff = 0;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hh = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mm = Math.floor((diff / (1000 * 60)) % 60);
+            const ss = Math.floor((diff / 1000) % 60);
+            countdownEl.textContent = d + 'h ' + hh + 'j ' + mm + 'm ' + ss + 'd';
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+
+</html>

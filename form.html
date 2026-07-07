@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran - NEXUS Academy</title>
+    
+    <!-- Tambahan: CSS intl-tel-input untuk Bendera dan Dropdown -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+
+    <style>
+        /* --- CSS STYLING --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #A81E1E, #A81E1E);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            color: #A81E1E;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            border-color: #A81E1E;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        /* Tambahan: Memastikan input tel memenuhi lebar form-group setelah dipasang plugin */
+        .iti {
+            width: 100%;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #F5C518;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #6c1d1d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>NEXUS Academy</h2>
+            <p>Formulir Pendaftaran Siswa Baru</p>
+        </div>
+
+        <!-- --- FORM --- -->
+        <form id="registrationForm">
+            <!-- Nama Lengkap -->
+            <div class="form-group">
+                <label for="fullName">Nama Lengkap</label>
+                <input type="text" id="fullName" placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" placeholder="contoh@email.com" required>
+            </div>
+
+            <!-- No WhatsApp (Disesuaikan untuk plugin) -->
+            <div class="form-group">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="tel" id="whatsapp" required>
+            </div>
+
+            <!-- Pilihan Program -->
+            <div class="form-group">
+                <label for="program">Pilihan Program</label>
+                <select id="program" required>
+                    <option value="" disabled selected>-- Pilih Program Bimbel --</option>
+                    <option value="Matematika">Matematika</option>
+                    <option value="Bahasa Inggris">Bahasa Inggris</option>
+                </select>
+            </div>
+
+            <!-- Jenjang Pendidikan -->
+            <div class="form-group">
+                <label for="level">Jenjang Pendidikan</label>
+                <select id="level" required>
+                    <option value="" disabled selected>-- Pilih Jenjang --</option>
+                    <option value="SD (Kelas 1-6)">SD (Kelas 1-6)</option>
+                    <option value="SMP (Kelas 7-9)">SMP (Kelas 7-9)</option>
+                    <option value="SMA (Kelas 10-12)">SMA (Kelas 10-12)</option>
+                </select>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" class="btn-submit">Daftar Sekarang</button>
+        </form>
+    </div>
+
+    <!-- Tambahan: JS intl-tel-input -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // Inisialisasi intl-tel-input pada input WhatsApp
+        const phoneInput = document.querySelector("#whatsapp");
+        const iti = window.intlTelInput(phoneInput, {
+            // Mengatur negara default ke Indonesia (ID)
+            initialCountry: "id",
+            // Menampilkan kode angka negara di dalam dropdown list
+            separateDialCode: true,
+            // Opsi utils untuk validasi format nomor (opsional)
+            utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+        });
+
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            // Mencegah form dari melakukan reload halaman secara default
+            event.preventDefault();
+
+            // Mengambil nilai data dari form
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const program = document.getElementById('program').value;
+            const level = document.getElementById('level').value;
+
+            // Mengambil nomor telepon lengkap beserta kode negaranya (misal: +62812345678)
+            const whatsappFull = iti.getNumber(); 
+
+            // Menampilkan alert notifikasi berhasil beserta detail pendaftaran
+            alert(
+                `🎉 Pendaftaran Berhasil!\n\n` +
+                `Selamat, data Anda telah tersimpan di NEXUS Learning Hub.\n\n` +
+                `Detail Pendaftaran:\n` +
+                `• Nama: ${name}\n` +
+                `• Email: ${email}\n` +
+                `• No. WA: ${whatsappFull}\n` +
+                `• Program: ${program}\n` +
+                `• Jenjang: ${level}\n\n` +
+                `Tim kami akan segera menghubungi Anda melalui WhatsApp.`
+            );
+
+            // Mengosongkan kembali isi form setelah berhasil mendaftar
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

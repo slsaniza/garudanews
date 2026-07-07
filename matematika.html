@@ -31,6 +31,10 @@
             --radius-lg: 20px;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background: var(--off-white);
@@ -609,6 +613,11 @@
             background: white;
         }
 
+        .tabs-section,
+        .jadwal-section {
+            scroll-margin-top: 68px;
+        }
+
         .metode-steps {
             display: flex;
             flex-direction: column;
@@ -713,24 +722,24 @@
 
     <nav>
         <a href="#" class="logo">
-            <div class="logo-circle">BCA</div>
-            <div class="logo-text">BAHLIL COMUNITY AMIKOM</div>
+            <div class="logo-circle">NAC</div>
+            <div class="logo-text">NEXUS ACADEMY</div>
         </a>
         <div class="nav-links">
-            <a href="#">About</a>
-            <a href="#">Program</a>
-            <a href="#">Diskon</a>
-            <button class="btn-daftar">Pendaftaran</button>
+            <a href="index.html">About</a>
+            <a href="#kurikulum">Program</a>
+            <a href="#jadwal">Jadwal</a>
+            <button class="btn-daftar" onclick="window.location.href='monthlyfee.html'">Monthly Fee</button>
         </div>
     </nav>
 
     <div class="hero">
-        <div class="hero-badge">✦ Program Unggulan BCA AMIKOM</div>
-        <h1>Berbahasa <span>Inggris</span><br>dengan mudah</h1>
+        <div class="hero-badge">✦ Program Unggulan Nexus Academy</div>
+        <h1>Kuasai <span>Matematika</span><br>dari Dasar hingga Mahir</h1>
         <p>Metode belajar terstruktur dengan tutor berpengalaman. SD, SMP, dan SMA — semua ada di sini.</p>
         <div class="hero-btns">
-            <button class="btn-yellow">Daftar Sekarang →</button>
-            <button class="btn-outline" onclick="document.getElementById('jadwal').scrollIntoView({behavior:'smooth'})">Lihat Jadwal</button>
+            <button class="btn-yellow" onclick="window.location.href='form.html'">Daftar Sekarang →</button>
+            <button class="btn-outline" onclick="document.getElementById('jadwal').scrollIntoView()">Lihat Jadwal</button>
         </div>
     </div>
 
@@ -753,7 +762,7 @@
         </div>
     </div>
 
-    <section class="tabs-section">
+    <section class="tabs-section" id="kurikulum">
         <div class="center">
             <div class="section-title">Kurikulum <span>Lengkap & Terstruktur</span></div>
             <div class="section-sub">Pilih tingkat belajar sesuai jenjangmu</div>
@@ -767,21 +776,21 @@
         <div id="sd" class="tab-content active">
             <div class="materi-card">
                 <div class="materi-icon" style="background:#FFF0F0;">➕</div>
-                <h3>Vocabulary</h3>
+                <h3>Operasi Bilangan</h3>
                 <p>Penjumlahan, pengurangan, perkalian, pembagian bilangan bulat dan cacah.</p>
                 <div class="materi-topics"><span class="chip">Bilangan Bulat</span><span
                         class="chip">Pangkat</span><span class="chip">Akar</span></div>
             </div>
             <div class="materi-card">
                 <div class="materi-icon" style="background:#FFF8E7;">🔢</div>
-                <h3>Grammar</h3>
+                <h3>Pecahan & Desimal</h3>
                 <p>Pecahan biasa, campuran, desimal, dan konversi ke persen.</p>
                 <div class="materi-topics"><span class="chip">FPB & KPK</span><span class="chip">Pecahan</span><span
                         class="chip">Desimal</span></div>
             </div>
             <div class="materi-card">
                 <div class="materi-icon" style="background:#F0FFF4;">📐</div>
-                <h3>Speaking</h3>
+                <h3>Geometri Dasar</h3>
                 <p>Bangun datar: keliling dan luas persegi, segitiga, lingkaran, dan lainnya.</p>
                 <div class="materi-topics"><span class="chip">Bangun Datar</span><span class="chip">Keliling</span><span
                         class="chip">Luas</span></div>
@@ -1059,11 +1068,11 @@
         <h2>Siap Raih Nilai 100 Matematikamu?</h2>
         <p>Bergabung bersama 2.400+ siswa yang sudah merasakan manfaatnya. Daftar sekarang dan dapatkan sesi percobaan
             gratis!</p>
-        <button class="btn-red">🎓 Daftar Sekarang — Gratis Sesi Pertama</button>
+        <button class="btn-red" onclick="window.location.href='form.html'">🎓 Daftar Sekarang — Gratis Sesi Pertama</button>
     </section>
 
     <footer>
-        <p>© 2024 <span>BCA AMIKOM</span> – Bahlil Comunity Amikom · Jl. Ring Road Utara, Yogyakarta · (0274) 884201</p>
+        <p>© 2024 <span>NAC</span> – Nexus Academy· Jl. Ring Road Utara, Yogyakarta · (0274) 884201</p>
     </footer>
 
     <script>
@@ -1075,4 +1084,5 @@
         }
     </script>
 </body>
+
 </html>
